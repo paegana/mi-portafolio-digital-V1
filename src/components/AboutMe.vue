@@ -6,8 +6,12 @@
     <div class="about-description">
       <h2>Sobre mí</h2>
       <p>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur
-        placerat velit et lorem euismod, sit amet vehicula purus gravida.
+        Ingeniero Comercial de la Universidad de Chile, mención Administración,
+        con amplia experiencia empresarial en gestión inmobiliaria, hotelería y
+        turismo, y más de 130 proyectos individuales de inversión, creación y
+        venta de productos. Alta capacidad analítica y ejecutiva, con
+        experiencia en coordinación, planificación y control de gestión,
+        desempeñando cargos en las áreas financiera, administrativa y comercial.
       </p>
     </div>
   </div>
