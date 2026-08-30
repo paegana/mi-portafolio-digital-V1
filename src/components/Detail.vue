@@ -90,6 +90,11 @@ export default {
       });
     },
   },
+  watch: {
+    // Si cambia el id sin desmontar el componente (p. ej. al editar la URL),
+    // hay que volver a cargar los datos o se queda mostrando el mundo anterior.
+    id: "fetchDetail",
+  },
   mounted() {
     this.fetchDetail(); // Carga los detalles al montar el componente
   },
@@ -102,13 +107,17 @@ export default {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+  box-sizing: border-box;
   background: rgba(0, 0, 0, 0.8);
   padding: 20px;
   border-radius: 10px;
   color: white;
   text-align: center;
-  width: 90%;
-  max-width: 600px;
+  width: min(90%, 600px);
+  max-height: 85vh;
+  max-height: 85dvh; /* el texto largo se desplaza dentro del panel */
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);
 }
 
@@ -116,34 +125,59 @@ button {
   background: #007bff;
   color: white;
   border: none;
-  padding: 10px 20px;
+  /* 44px es el mínimo cómodo para tocar con el dedo */
+  min-height: 44px;
+  padding: 12px 24px;
+  font-size: 16px;
   cursor: pointer;
   border-radius: 5px;
   transition: background 0.3s;
   margin-bottom: 15px;
+  -webkit-tap-highlight-color: transparent;
 }
 
-button:hover {
+button:active {
   background: #0056b3;
+}
+
+@media (hover: hover) {
+  button:hover {
+    background: #0056b3;
+  }
 }
 
 ul {
   list-style: none;
   padding: 0;
+  margin: 20px 0 0;
 }
 
 ul li {
-  margin: 10px 0;
+  margin: 8px 0;
 }
 
 a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
   color: #00d4ff;
   text-decoration: none;
   font-weight: bold;
+  -webkit-tap-highlight-color: transparent;
 }
 
-a:hover {
-  color: #0099cc;
-  text-decoration: underline;
+a:active {
+  background: rgba(0, 212, 255, 0.25);
+}
+
+@media (hover: hover) {
+  a:hover {
+    color: #0099cc;
+    text-decoration: underline;
+  }
 }
 </style>
